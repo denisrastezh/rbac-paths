@@ -1,0 +1,18 @@
+rbac-paths 0.1.0
+4 findings for 3 subjects. Read 12 objects.
+
+sa/audit/read-everything reaches read Secrets in every namespace in 1 step [secrets]
+  sa/audit/read-everything → ClusterRoleBinding auditor → ClusterRole get-everything → read Secrets in every namespace
+    1. [secrets] read Secrets in every namespace: ClusterRoleBinding auditor → ClusterRole get-everything, rule 1 (verbs: get; apiGroups: *; resources: *)
+
+sa/audit/read-everything reaches kubelet API of every node in 1 step [nodes-proxy]
+  sa/audit/read-everything → ClusterRoleBinding auditor → ClusterRole get-everything → kubelet API of every node
+    1. [nodes-proxy] kubelet API of every node: ClusterRoleBinding auditor → ClusterRole get-everything, rule 1 (verbs: get; apiGroups: *; resources: *)
+
+sa/debug/any-exec reaches exec into pods in namespace debug in 1 step [pods-exec]
+  sa/debug/any-exec → RoleBinding debug/any-exec → Role debug/any-subresource-exec → exec into pods in namespace debug
+    1. [pods-exec] exec into pods in namespace debug: RoleBinding debug/any-exec → Role debug/any-subresource-exec, rule 1 (verbs: create; apiGroups: ""; resources: */exec)
+
+sa/vault/verb-star reaches read Secrets in namespace vault in 1 step [secrets]
+  sa/vault/verb-star → RoleBinding vault/verb-star → Role vault/vault-star → read Secrets in namespace vault
+    1. [secrets] read Secrets in namespace vault: RoleBinding vault/verb-star → Role vault/vault-star, rule 1 (verbs: *; apiGroups: "", apps; resources: secrets)

@@ -1,0 +1,21 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"apiVersion": "v1", "kind": "ServiceAccount", "metadata": {"name": "cert-injector", "namespace": "kube-system"}},
+  {"apiVersion": "v1", "kind": "ServiceAccount", "metadata": {"name": "onboarder", "namespace": "tenants"}},
+  {"apiVersion": "v1", "kind": "ServiceAccount", "metadata": {"name": "policy-sync", "namespace": "policy"}},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRole", "metadata": {"name": "webhook-patcher"},
+   "rules": [{"apiGroups": ["admissionregistration.k8s.io"], "resources": ["mutatingwebhookconfigurations"], "verbs": ["get", "patch"], "resourceNames": ["cert-injector"]},
+             {"apiGroups": ["admissionregistration.k8s.io"], "resources": ["validatingwebhookconfigurations"], "verbs": ["update"]}]},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "Role", "metadata": {"name": "binding-writer", "namespace": "tenants"},
+   "rules": [{"apiGroups": ["rbac.authorization.k8s.io"], "resources": ["rolebindings"], "verbs": ["create", "delete"]}]},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRole", "metadata": {"name": "policy-writer"},
+   "rules": [{"apiGroups": ["rbac.authorization.k8s.io"], "resources": ["clusterroles", "clusterrolebindings"], "verbs": ["create", "update"]}]},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRoleBinding", "metadata": {"name": "cert-injector"},
+   "roleRef": {"apiGroup": "rbac.authorization.k8s.io", "kind": "ClusterRole", "name": "webhook-patcher"},
+   "subjects": [{"kind": "ServiceAccount", "name": "cert-injector", "namespace": "kube-system"}]},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "RoleBinding", "metadata": {"name": "onboarder", "namespace": "tenants"},
+   "roleRef": {"apiGroup": "rbac.authorization.k8s.io", "kind": "Role", "name": "binding-writer"},
+   "subjects": [{"kind": "ServiceAccount", "name": "onboarder", "namespace": "tenants"}]},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRoleBinding", "metadata": {"name": "policy-sync"},
+   "roleRef": {"apiGroup": "rbac.authorization.k8s.io", "kind": "ClusterRole", "name": "policy-writer"},
+   "subjects": [{"kind": "ServiceAccount", "name": "policy-sync", "namespace": "policy"}]}
+]}

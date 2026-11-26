@@ -1,0 +1,12 @@
+rbac-paths
+Copyright 2026 The rbac-paths Authors
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+This product includes go.yaml.in/yaml/v3, which is covered by the MIT
+License and the Apache License, Version 2.0, and carries this notice:
+
+    Copyright 2011-2016 Canonical Ltd.
+
+The cluster dumps in testdata/ are fictional. Every name, address and
+value in them was made up for the tests.

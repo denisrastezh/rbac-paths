@@ -1,0 +1,18 @@
+rbac-paths 0.1.0
+4 findings for 3 subjects. Read 8 objects.
+
+group/platform-leads (members come from the identity provider and are not in the input) reaches bind clusterroles in every namespace in 1 step [bind]
+  group/platform-leads → ClusterRoleBinding platform-leads-bind → ClusterRole any-binder → bind clusterroles in every namespace
+    1. [bind] bind clusterroles in every namespace: ClusterRoleBinding platform-leads-bind → ClusterRole any-binder, rule 1 (verbs: bind; apiGroups: rbac.authorization.k8s.io; resources: clusterroles)
+
+sa/platform/namespace-provisioner reaches bind clusterroles named admin, edit, view in namespace team-a in 1 step [bind]
+  sa/platform/namespace-provisioner → RoleBinding team-a/provisioner-grants → ClusterRole role-grantor → bind clusterroles named admin, edit, view in namespace team-a
+    1. [bind] bind clusterroles named admin, edit, view in namespace team-a: RoleBinding team-a/provisioner-grants → ClusterRole role-grantor, rule 2 (verbs: bind; apiGroups: rbac.authorization.k8s.io; resources: clusterroles; resourceNames: view, edit, admin)
+
+sa/platform/namespace-provisioner reaches write rolebindings in namespace team-a in 1 step [rbac-write]
+  sa/platform/namespace-provisioner → RoleBinding team-a/provisioner-grants → ClusterRole role-grantor → write rolebindings in namespace team-a
+    1. [rbac-write] write rolebindings in namespace team-a: RoleBinding team-a/provisioner-grants → ClusterRole role-grantor, rule 1 (verbs: create; apiGroups: rbac.authorization.k8s.io; resources: rolebindings)
+
+sa/team-a/role-sync reaches escalate roles in namespace team-a in 1 step [escalate]
+  sa/team-a/role-sync → RoleBinding team-a/role-sync → Role team-a/role-editor → escalate roles in namespace team-a
+    1. [escalate] escalate roles in namespace team-a: RoleBinding team-a/role-sync → Role team-a/role-editor, rule 1 (verbs: get, list, escalate; apiGroups: rbac.authorization.k8s.io; resources: roles)

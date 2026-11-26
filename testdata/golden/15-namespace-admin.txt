@@ -1,0 +1,38 @@
+rbac-paths 0.1.0
+9 findings for 1 subject. Read 4 objects.
+
+group/team-a-admins (members come from the identity provider and are not in the input) reaches read Secrets in namespace team-a in 1 step [secrets]
+  group/team-a-admins → RoleBinding team-a/team-a-admins → ClusterRole cluster-admin → read Secrets in namespace team-a
+    1. [secrets] read Secrets in namespace team-a: RoleBinding team-a/team-a-admins → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)
+
+group/team-a-admins (members come from the identity provider and are not in the input) reaches attach to pods in namespace team-a in 1 step [pods-exec]
+  group/team-a-admins → RoleBinding team-a/team-a-admins → ClusterRole cluster-admin → attach to pods in namespace team-a
+    1. [pods-exec] attach to pods in namespace team-a: RoleBinding team-a/team-a-admins → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)
+
+group/team-a-admins (members come from the identity provider and are not in the input) reaches exec into pods in namespace team-a in 1 step [pods-exec]
+  group/team-a-admins → RoleBinding team-a/team-a-admins → ClusterRole cluster-admin → exec into pods in namespace team-a
+    1. [pods-exec] exec into pods in namespace team-a: RoleBinding team-a/team-a-admins → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)
+
+group/team-a-admins (members come from the identity provider and are not in the input) reaches bind clusterroles in namespace team-a in 1 step [bind]
+  group/team-a-admins → RoleBinding team-a/team-a-admins → ClusterRole cluster-admin → bind clusterroles in namespace team-a
+    1. [bind] bind clusterroles in namespace team-a: RoleBinding team-a/team-a-admins → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)
+
+group/team-a-admins (members come from the identity provider and are not in the input) reaches bind roles in namespace team-a in 1 step [bind]
+  group/team-a-admins → RoleBinding team-a/team-a-admins → ClusterRole cluster-admin → bind roles in namespace team-a
+    1. [bind] bind roles in namespace team-a: RoleBinding team-a/team-a-admins → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)
+
+group/team-a-admins (members come from the identity provider and are not in the input) reaches escalate roles in namespace team-a in 1 step [escalate]
+  group/team-a-admins → RoleBinding team-a/team-a-admins → ClusterRole cluster-admin → escalate roles in namespace team-a
+    1. [escalate] escalate roles in namespace team-a: RoleBinding team-a/team-a-admins → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)
+
+group/team-a-admins (members come from the identity provider and are not in the input) reaches impersonate service accounts in namespace team-a in 1 step [impersonate]
+  group/team-a-admins → RoleBinding team-a/team-a-admins → ClusterRole cluster-admin → impersonate service accounts in namespace team-a
+    1. [impersonate] impersonate service accounts in namespace team-a: RoleBinding team-a/team-a-admins → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)
+
+group/team-a-admins (members come from the identity provider and are not in the input) reaches write rolebindings in namespace team-a in 1 step [rbac-write]
+  group/team-a-admins → RoleBinding team-a/team-a-admins → ClusterRole cluster-admin → write rolebindings in namespace team-a
+    1. [rbac-write] write rolebindings in namespace team-a: RoleBinding team-a/team-a-admins → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)
+
+group/team-a-admins (members come from the identity provider and are not in the input) reaches write roles in namespace team-a in 1 step [rbac-write]
+  group/team-a-admins → RoleBinding team-a/team-a-admins → ClusterRole cluster-admin → write roles in namespace team-a
+    1. [rbac-write] write roles in namespace team-a: RoleBinding team-a/team-a-admins → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)

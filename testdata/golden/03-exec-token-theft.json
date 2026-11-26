@@ -1,0 +1,349 @@
+{
+  "tool": "rbac-paths",
+  "version": "0.1.0",
+  "schemaVersion": 1,
+  "summary": {
+    "objects": 14,
+    "subjects": 4,
+    "findings": 6,
+    "truncated": false
+  },
+  "findings": [
+    {
+      "subject": {
+        "id": "sa/monitoring/grafana",
+        "kind": "ServiceAccount",
+        "namespace": "monitoring",
+        "name": "grafana"
+      },
+      "target": {
+        "kind": "secrets",
+        "resource": "secrets"
+      },
+      "text": "read Secrets in every namespace",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "secrets",
+            "text": "read Secrets in every namespace",
+            "rule": {
+              "binding": {
+                "kind": "ClusterRoleBinding",
+                "name": "grafana-reader"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "grafana-reader"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "grafana-reader"
+              },
+              "verbs": [
+                "get"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "secrets"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "sa/monitoring/old-scraper",
+        "kind": "ServiceAccount",
+        "namespace": "monitoring",
+        "name": "old-scraper"
+      },
+      "target": {
+        "kind": "secrets",
+        "resource": "secrets"
+      },
+      "text": "read Secrets in every namespace",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "secrets",
+            "text": "read Secrets in every namespace",
+            "rule": {
+              "binding": {
+                "kind": "ClusterRoleBinding",
+                "name": "old-scraper"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "scraper"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "scraper"
+              },
+              "verbs": [
+                "list"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "secrets"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "sa/monitoring/prometheus",
+        "kind": "ServiceAccount",
+        "namespace": "monitoring",
+        "name": "prometheus"
+      },
+      "target": {
+        "kind": "secrets",
+        "resource": "secrets"
+      },
+      "text": "read Secrets in every namespace",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "secrets",
+            "text": "read Secrets in every namespace",
+            "rule": {
+              "binding": {
+                "kind": "ClusterRoleBinding",
+                "name": "prometheus"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "prometheus"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "prometheus"
+              },
+              "verbs": [
+                "get",
+                "list",
+                "watch"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "secrets",
+                "pods",
+                "nodes"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "user/oncall@example.com",
+        "kind": "User",
+        "name": "oncall@example.com"
+      },
+      "target": {
+        "kind": "secrets",
+        "resource": "secrets"
+      },
+      "text": "read Secrets in every namespace",
+      "length": 2,
+      "paths": [
+        [
+          {
+            "technique": "exec-token",
+            "text": "exec into pod monitoring/prometheus-0 and read the token of sa/monitoring/prometheus",
+            "to": "sa/monitoring/prometheus",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "monitoring",
+                "name": "oncall-debug"
+              },
+              "role": {
+                "kind": "Role",
+                "namespace": "monitoring",
+                "name": "debug"
+              },
+              "index": 2,
+              "from": {
+                "kind": "Role",
+                "namespace": "monitoring",
+                "name": "debug"
+              },
+              "verbs": [
+                "create"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "pods/exec",
+                "pods/attach"
+              ]
+            },
+            "pod": {
+              "kind": "Pod",
+              "namespace": "monitoring",
+              "name": "prometheus-0"
+            }
+          },
+          {
+            "technique": "secrets",
+            "text": "read Secrets in every namespace",
+            "rule": {
+              "binding": {
+                "kind": "ClusterRoleBinding",
+                "name": "prometheus"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "prometheus"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "prometheus"
+              },
+              "verbs": [
+                "get",
+                "list",
+                "watch"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "secrets",
+                "pods",
+                "nodes"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "user/oncall@example.com",
+        "kind": "User",
+        "name": "oncall@example.com"
+      },
+      "target": {
+        "kind": "pods-exec",
+        "namespace": "monitoring",
+        "resource": "pods/attach"
+      },
+      "text": "attach to pods in namespace monitoring",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "pods-exec",
+            "text": "attach to pods in namespace monitoring",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "monitoring",
+                "name": "oncall-debug"
+              },
+              "role": {
+                "kind": "Role",
+                "namespace": "monitoring",
+                "name": "debug"
+              },
+              "index": 2,
+              "from": {
+                "kind": "Role",
+                "namespace": "monitoring",
+                "name": "debug"
+              },
+              "verbs": [
+                "create"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "pods/exec",
+                "pods/attach"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "user/oncall@example.com",
+        "kind": "User",
+        "name": "oncall@example.com"
+      },
+      "target": {
+        "kind": "pods-exec",
+        "namespace": "monitoring",
+        "resource": "pods/exec"
+      },
+      "text": "exec into pods in namespace monitoring",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "pods-exec",
+            "text": "exec into pods in namespace monitoring",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "monitoring",
+                "name": "oncall-debug"
+              },
+              "role": {
+                "kind": "Role",
+                "namespace": "monitoring",
+                "name": "debug"
+              },
+              "index": 2,
+              "from": {
+                "kind": "Role",
+                "namespace": "monitoring",
+                "name": "debug"
+              },
+              "verbs": [
+                "create"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "pods/exec",
+                "pods/attach"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    }
+  ],
+  "warnings": []
+}

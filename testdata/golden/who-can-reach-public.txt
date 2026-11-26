@@ -1,0 +1,6 @@
+rbac-paths 0.1.0: who can reach secret/public-config/banner
+1 finding for 1 subject. Read 12 objects.
+
+group/system:authenticated (every authenticated user and service account) reaches read Secrets in namespace public-config in 1 step [secrets]
+  group/system:authenticated → RoleBinding public-config/everyone-reads-public-config → ClusterRole config-reader → read Secrets in namespace public-config
+    1. [secrets] read Secrets in namespace public-config: RoleBinding public-config/everyone-reads-public-config → ClusterRole config-reader, rule 1 (verbs: get; apiGroups: ""; resources: secrets, configmaps)

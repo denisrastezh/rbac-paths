@@ -1,0 +1,11 @@
+rbac-paths 0.1.0
+No escalation paths found. Read 16 objects.
+
+Warnings:
+  - skipped ClusterRole custom-resource-not-rbac: apiVersion rbac.example.com/v1 is not the Kubernetes one
+  - ClusterRoleBinding bad-subjects: a ServiceAccount subject needs a name and a namespace; subject skipped
+  - ClusterRoleBinding bad-subjects: unknown subject kind "Robot"; subject skipped
+  - ClusterRoleBinding bad-subjects: a User subject has no name; subject skipped
+  - ClusterRoleBinding binds-a-role has an invalid roleRef kind "Role"; skipped
+  - ClusterRoleBinding custom-binding refers to ClusterRole custom-resource-not-rbac, which is not in the input; it grants nothing here
+  - RoleBinding prod/wrong-namespace-role refers to Role prod/secrets-in-apps, which is not in the input; it grants nothing here

@@ -1,0 +1,9 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"apiVersion": "v1", "kind": "ServiceAccount", "metadata": {"name": "app", "namespace": "team-a"}},
+  {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": "app-0", "namespace": "team-a"}, "spec": {"serviceAccountName": "app"}, "status": {"phase": "Running"}},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRole", "metadata": {"name": "cluster-admin"},
+   "rules": [{"apiGroups": ["*"], "resources": ["*"], "verbs": ["*"]}, {"nonResourceURLs": ["*"], "verbs": ["*"]}]},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "RoleBinding", "metadata": {"name": "team-a-admins", "namespace": "team-a"},
+   "roleRef": {"apiGroup": "rbac.authorization.k8s.io", "kind": "ClusterRole", "name": "cluster-admin"},
+   "subjects": [{"kind": "Group", "apiGroup": "rbac.authorization.k8s.io", "name": "team-a-admins"}]}
+]}

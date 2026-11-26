@@ -1,0 +1,11 @@
+rbac-paths 0.1.0: who can reach secret/legacy/app-config
+2 findings for 2 subjects. Read 6 objects.
+
+group/support-team (members come from the identity provider and are not in the input) reaches read Secrets in namespace legacy in 2 steps [secrets]
+  group/support-team → RoleBinding legacy/support-exec → Role legacy/exec-legacy → exec into pod legacy/legacy-app-5c8d and read the token of sa/legacy/default → RoleBinding legacy/default-edit → ClusterRole edit-lite → read Secrets in namespace legacy
+    1. [exec-token] exec into pod legacy/legacy-app-5c8d and read the token of sa/legacy/default: RoleBinding legacy/support-exec → Role legacy/exec-legacy, rule 1 (verbs: create; apiGroups: ""; resources: pods/exec; resourceNames: legacy-app-5c8d)
+    2. [secrets] read Secrets in namespace legacy: RoleBinding legacy/default-edit → ClusterRole edit-lite, rule 1 (verbs: get, list, watch, update; apiGroups: ""; resources: secrets, configmaps)
+
+sa/legacy/default reaches read Secrets in namespace legacy in 1 step [secrets]
+  sa/legacy/default → RoleBinding legacy/default-edit → ClusterRole edit-lite → read Secrets in namespace legacy
+    1. [secrets] read Secrets in namespace legacy: RoleBinding legacy/default-edit → ClusterRole edit-lite, rule 1 (verbs: get, list, watch, update; apiGroups: ""; resources: secrets, configmaps)

@@ -1,0 +1,17 @@
+rbac-paths 0.1.0
+3 findings for 2 subjects. Read 7 objects.
+
+sa/argo/gitops reaches cluster-admin in 3 steps [cluster-admin]
+  sa/argo/gitops → ClusterRoleBinding gitops-deployer → ClusterRole deployer → create deployments in every namespace → mount the token of sa/kube-system/storage-provisioner → ClusterRoleBinding storage-provisioner → ClusterRole storage-admin → cluster-admin
+    1. [workload-create] create deployments in every namespace: ClusterRoleBinding gitops-deployer → ClusterRole deployer, rule 1 (verbs: get, list, create, update, patch; apiGroups: apps; resources: deployments, statefulsets)
+    2. [mount-token] mount the token of sa/kube-system/storage-provisioner
+    3. [cluster-admin] cluster-admin: ClusterRoleBinding storage-provisioner → ClusterRole storage-admin, rule 1 (verbs: *; apiGroups: *; resources: *)
+
+sa/argo/gitops reaches read Secrets in every namespace in 2 steps [secrets]
+  sa/argo/gitops → ClusterRoleBinding gitops-deployer → ClusterRole deployer → create deployments in every namespace → mount any Secret of any namespace
+    1. [workload-create] create deployments in every namespace: ClusterRoleBinding gitops-deployer → ClusterRole deployer, rule 1 (verbs: get, list, create, update, patch; apiGroups: apps; resources: deployments, statefulsets)
+    2. [mount-secrets] mount any Secret of any namespace
+
+sa/kube-system/storage-provisioner reaches cluster-admin in 1 step [cluster-admin]
+  sa/kube-system/storage-provisioner → ClusterRoleBinding storage-provisioner → ClusterRole storage-admin → cluster-admin
+    1. [cluster-admin] cluster-admin: ClusterRoleBinding storage-provisioner → ClusterRole storage-admin, rule 1 (verbs: *; apiGroups: *; resources: *)

@@ -1,0 +1,27 @@
+rbac-paths 0.1.0
+6 findings for 4 subjects. Read 14 objects.
+
+sa/monitoring/grafana reaches read Secrets in every namespace in 1 step [secrets]
+  sa/monitoring/grafana → ClusterRoleBinding grafana-reader → ClusterRole grafana-reader → read Secrets in every namespace
+    1. [secrets] read Secrets in every namespace: ClusterRoleBinding grafana-reader → ClusterRole grafana-reader, rule 1 (verbs: get; apiGroups: ""; resources: secrets)
+
+sa/monitoring/old-scraper reaches read Secrets in every namespace in 1 step [secrets]
+  sa/monitoring/old-scraper → ClusterRoleBinding old-scraper → ClusterRole scraper → read Secrets in every namespace
+    1. [secrets] read Secrets in every namespace: ClusterRoleBinding old-scraper → ClusterRole scraper, rule 1 (verbs: list; apiGroups: ""; resources: secrets)
+
+sa/monitoring/prometheus reaches read Secrets in every namespace in 1 step [secrets]
+  sa/monitoring/prometheus → ClusterRoleBinding prometheus → ClusterRole prometheus → read Secrets in every namespace
+    1. [secrets] read Secrets in every namespace: ClusterRoleBinding prometheus → ClusterRole prometheus, rule 1 (verbs: get, list, watch; apiGroups: ""; resources: secrets, pods, nodes)
+
+user/oncall@example.com reaches read Secrets in every namespace in 2 steps [secrets]
+  user/oncall@example.com → RoleBinding monitoring/oncall-debug → Role monitoring/debug → exec into pod monitoring/prometheus-0 and read the token of sa/monitoring/prometheus → ClusterRoleBinding prometheus → ClusterRole prometheus → read Secrets in every namespace
+    1. [exec-token] exec into pod monitoring/prometheus-0 and read the token of sa/monitoring/prometheus: RoleBinding monitoring/oncall-debug → Role monitoring/debug, rule 2 (verbs: create; apiGroups: ""; resources: pods/exec, pods/attach)
+    2. [secrets] read Secrets in every namespace: ClusterRoleBinding prometheus → ClusterRole prometheus, rule 1 (verbs: get, list, watch; apiGroups: ""; resources: secrets, pods, nodes)
+
+user/oncall@example.com reaches attach to pods in namespace monitoring in 1 step [pods-exec]
+  user/oncall@example.com → RoleBinding monitoring/oncall-debug → Role monitoring/debug → attach to pods in namespace monitoring
+    1. [pods-exec] attach to pods in namespace monitoring: RoleBinding monitoring/oncall-debug → Role monitoring/debug, rule 2 (verbs: create; apiGroups: ""; resources: pods/exec, pods/attach)
+
+user/oncall@example.com reaches exec into pods in namespace monitoring in 1 step [pods-exec]
+  user/oncall@example.com → RoleBinding monitoring/oncall-debug → Role monitoring/debug → exec into pods in namespace monitoring
+    1. [pods-exec] exec into pods in namespace monitoring: RoleBinding monitoring/oncall-debug → Role monitoring/debug, rule 2 (verbs: create; apiGroups: ""; resources: pods/exec, pods/attach)

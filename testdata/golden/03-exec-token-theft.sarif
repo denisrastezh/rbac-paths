@@ -1,0 +1,475 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "rbac-paths",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "cluster-admin",
+              "name": "ClusterAdmin",
+              "shortDescription": {
+                "text": "Cluster admin"
+              },
+              "fullDescription": {
+                "text": "Every verb on every resource in every namespace, including resource types added later. This is the rule of the built-in cluster-admin ClusterRole."
+              },
+              "helpUri": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles",
+              "help": {
+                "text": "Needs a ClusterRoleBinding to a role with a rule of verbs *, apiGroups * and resources *, with no resourceNames. Source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "secrets",
+              "name": "Secrets",
+              "shortDescription": {
+                "text": "Read Secrets"
+              },
+              "fullDescription": {
+                "text": "get reads a Secret. list and watch return the contents of every Secret they cover."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#listing-secrets",
+              "help": {
+                "text": "Needs get, list or watch on secrets. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#listing-secrets"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "pods-exec",
+              "name": "PodsExec",
+              "shortDescription": {
+                "text": "Exec or attach into pods"
+              },
+              "fullDescription": {
+                "text": "Runs commands in, or attaches to, a running container, with access to everything the container can reach."
+              },
+              "helpUri": "https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Exec%20into%20container/",
+              "help": {
+                "text": "Needs create on pods/exec or pods/attach. Source: https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Exec%20into%20container/"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "bind",
+              "name": "Bind",
+              "shortDescription": {
+                "text": "Bind any role"
+              },
+              "fullDescription": {
+                "text": "Creates bindings to roles with permissions the subject does not hold, which bypasses the API server's escalation check."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#bind-verb",
+              "help": {
+                "text": "Needs bind on roles or clusterroles. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#bind-verb"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "escalate",
+              "name": "Escalate",
+              "shortDescription": {
+                "text": "Escalate roles"
+              },
+              "fullDescription": {
+                "text": "Creates or updates roles with permissions the subject does not hold."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#escalate-verb",
+              "help": {
+                "text": "Needs escalate on roles or clusterroles. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#escalate-verb"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "impersonate",
+              "name": "Impersonate",
+              "shortDescription": {
+                "text": "Impersonate"
+              },
+              "fullDescription": {
+                "text": "Acts as another user, group or service account and gains its rights."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#impersonate-verb",
+              "help": {
+                "text": "Needs impersonate on users, groups or serviceaccounts. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#impersonate-verb"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "nodes-proxy",
+              "name": "NodesProxy",
+              "shortDescription": {
+                "text": "Kubelet API through nodes/proxy"
+              },
+              "fullDescription": {
+                "text": "Reaches the kubelet API, which runs commands in every pod on the node and bypasses audit logging and admission control. get alone is enough."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#access-to-proxy-subresource-of-nodes",
+              "help": {
+                "text": "Needs get or create on nodes/proxy. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#access-to-proxy-subresource-of-nodes"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "rbac-write",
+              "name": "RbacWrite",
+              "shortDescription": {
+                "text": "Write RBAC objects"
+              },
+              "fullDescription": {
+                "text": "Changes who holds which permissions. The API server only lets the subject grant permissions it already holds, unless it also has bind or escalate."
+              },
+              "helpUri": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/#privilege-escalation-prevention-and-bootstrapping",
+              "help": {
+                "text": "Needs create, update or patch on roles, clusterroles, rolebindings or clusterrolebindings. Source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#privilege-escalation-prevention-and-bootstrapping"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "webhook-write",
+              "name": "WebhookWrite",
+              "shortDescription": {
+                "text": "Write admission webhooks"
+              },
+              "fullDescription": {
+                "text": "A webhook reads every object admitted to the cluster, and a mutating webhook can change it."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#control-admission-webhooks",
+              "help": {
+                "text": "Needs create, update or patch on mutatingwebhookconfigurations or validatingwebhookconfigurations. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#control-admission-webhooks"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "secrets",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "sa/monitoring/grafana can reach read Secrets in every namespace in 1 step: sa/monitoring/grafana → ClusterRoleBinding grafana-reader → ClusterRole grafana-reader → read Secrets in every namespace"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/03-exec-token-theft.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "grafana",
+                  "fullyQualifiedName": "sa/monitoring/grafana",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "4ced100e4edc5e21019e01d447930627382010b083c6d3012f0de4d48931580d"
+          },
+          "properties": {
+            "length": 1,
+            "morePaths": false,
+            "paths": [
+              "sa/monitoring/grafana → ClusterRoleBinding grafana-reader → ClusterRole grafana-reader → read Secrets in every namespace"
+            ],
+            "subject": "sa/monitoring/grafana",
+            "target": {
+              "kind": "secrets",
+              "resource": "secrets"
+            }
+          }
+        },
+        {
+          "ruleId": "secrets",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "sa/monitoring/old-scraper can reach read Secrets in every namespace in 1 step: sa/monitoring/old-scraper → ClusterRoleBinding old-scraper → ClusterRole scraper → read Secrets in every namespace"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/03-exec-token-theft.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "old-scraper",
+                  "fullyQualifiedName": "sa/monitoring/old-scraper",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "8f4efb484131315dc678164596f1c175c4478f6a97b54c326012bbcd568abee1"
+          },
+          "properties": {
+            "length": 1,
+            "morePaths": false,
+            "paths": [
+              "sa/monitoring/old-scraper → ClusterRoleBinding old-scraper → ClusterRole scraper → read Secrets in every namespace"
+            ],
+            "subject": "sa/monitoring/old-scraper",
+            "target": {
+              "kind": "secrets",
+              "resource": "secrets"
+            }
+          }
+        },
+        {
+          "ruleId": "secrets",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "sa/monitoring/prometheus can reach read Secrets in every namespace in 1 step: sa/monitoring/prometheus → ClusterRoleBinding prometheus → ClusterRole prometheus → read Secrets in every namespace"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/03-exec-token-theft.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "prometheus",
+                  "fullyQualifiedName": "sa/monitoring/prometheus",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "f3933dd82719012f4c47f63e12cd627995dbf6de93036c88c8ba042c2afb246c"
+          },
+          "properties": {
+            "length": 1,
+            "morePaths": false,
+            "paths": [
+              "sa/monitoring/prometheus → ClusterRoleBinding prometheus → ClusterRole prometheus → read Secrets in every namespace"
+            ],
+            "subject": "sa/monitoring/prometheus",
+            "target": {
+              "kind": "secrets",
+              "resource": "secrets"
+            }
+          }
+        },
+        {
+          "ruleId": "secrets",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "user/oncall@example.com can reach read Secrets in every namespace in 2 steps: user/oncall@example.com → RoleBinding monitoring/oncall-debug → Role monitoring/debug → exec into pod monitoring/prometheus-0 and read the token of sa/monitoring/prometheus → ClusterRoleBinding prometheus → ClusterRole prometheus → read Secrets in every namespace"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/03-exec-token-theft.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "oncall@example.com",
+                  "fullyQualifiedName": "user/oncall@example.com",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "2b146d45e8d6b6a494588df5a3e50d432c805012c5703ad10eac2fc1cc16881e"
+          },
+          "properties": {
+            "length": 2,
+            "morePaths": false,
+            "paths": [
+              "user/oncall@example.com → RoleBinding monitoring/oncall-debug → Role monitoring/debug → exec into pod monitoring/prometheus-0 and read the token of sa/monitoring/prometheus → ClusterRoleBinding prometheus → ClusterRole prometheus → read Secrets in every namespace"
+            ],
+            "subject": "user/oncall@example.com",
+            "target": {
+              "kind": "secrets",
+              "resource": "secrets"
+            }
+          }
+        },
+        {
+          "ruleId": "pods-exec",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "user/oncall@example.com can reach attach to pods in namespace monitoring in 1 step: user/oncall@example.com → RoleBinding monitoring/oncall-debug → Role monitoring/debug → attach to pods in namespace monitoring"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/03-exec-token-theft.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "oncall@example.com",
+                  "fullyQualifiedName": "user/oncall@example.com",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "53bac48422a1d45845cac10e655358a34c38979be71b448d863237e7db090b1e"
+          },
+          "properties": {
+            "length": 1,
+            "morePaths": false,
+            "paths": [
+              "user/oncall@example.com → RoleBinding monitoring/oncall-debug → Role monitoring/debug → attach to pods in namespace monitoring"
+            ],
+            "subject": "user/oncall@example.com",
+            "target": {
+              "kind": "pods-exec",
+              "namespace": "monitoring",
+              "resource": "pods/attach"
+            }
+          }
+        },
+        {
+          "ruleId": "pods-exec",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "user/oncall@example.com can reach exec into pods in namespace monitoring in 1 step: user/oncall@example.com → RoleBinding monitoring/oncall-debug → Role monitoring/debug → exec into pods in namespace monitoring"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/03-exec-token-theft.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "oncall@example.com",
+                  "fullyQualifiedName": "user/oncall@example.com",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "1b46533e9189a9d288b637c430e3913226eab6d910e3a23bc826bfa1a754e033"
+          },
+          "properties": {
+            "length": 1,
+            "morePaths": false,
+            "paths": [
+              "user/oncall@example.com → RoleBinding monitoring/oncall-debug → Role monitoring/debug → exec into pods in namespace monitoring"
+            ],
+            "subject": "user/oncall@example.com",
+            "target": {
+              "kind": "pods-exec",
+              "namespace": "monitoring",
+              "resource": "pods/exec"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

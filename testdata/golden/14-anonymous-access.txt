@@ -1,0 +1,10 @@
+rbac-paths 0.1.0
+2 findings for 2 subjects. Read 2 objects.
+
+group/system:unauthenticated (every anonymous request) reaches read Secrets in namespace status-page in 1 step [secrets]
+  group/system:unauthenticated → RoleBinding status-page/anonymous-status → ClusterRole public-status → read Secrets in namespace status-page
+    1. [secrets] read Secrets in namespace status-page: RoleBinding status-page/anonymous-status → ClusterRole public-status, rule 1 (verbs: get, list; apiGroups: ""; resources: secrets)
+
+user/system:anonymous reaches read Secrets in namespace status-page in 1 step [secrets]
+  user/system:anonymous → RoleBinding status-page/anonymous-status → ClusterRole public-status → read Secrets in namespace status-page
+    1. [secrets] read Secrets in namespace status-page: RoleBinding status-page/anonymous-status → ClusterRole public-status, rule 1 (verbs: get, list; apiGroups: ""; resources: secrets)

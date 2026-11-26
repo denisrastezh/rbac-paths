@@ -1,0 +1,17 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"apiVersion": "v1", "kind": "ServiceAccount", "metadata": {"name": "default", "namespace": "shop"}},
+  {"apiVersion": "v1", "kind": "ServiceAccount", "metadata": {"name": "checkout", "namespace": "shop"}, "automountServiceAccountToken": false},
+  {"apiVersion": "v1", "kind": "ServiceAccount", "metadata": {"name": "catalog", "namespace": "shop"}},
+  {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": "checkout-6f7b", "namespace": "shop"}, "spec": {"serviceAccountName": "checkout"}, "status": {"phase": "Running"}},
+  {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": "catalog-0", "namespace": "shop"}, "spec": {"serviceAccountName": "catalog", "automountServiceAccountToken": false}, "status": {"phase": "Running"}},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRole", "metadata": {"name": "view-lite"},
+   "rules": [{"apiGroups": ["", "apps"], "resources": ["pods", "services", "configmaps", "deployments"], "verbs": ["get", "list", "watch"]}]},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "Role", "metadata": {"name": "catalog-config", "namespace": "shop"},
+   "rules": [{"apiGroups": [""], "resources": ["configmaps"], "resourceNames": ["catalog-settings"], "verbs": ["get"]}]},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "RoleBinding", "metadata": {"name": "devs-view", "namespace": "shop"},
+   "roleRef": {"apiGroup": "rbac.authorization.k8s.io", "kind": "ClusterRole", "name": "view-lite"},
+   "subjects": [{"kind": "Group", "apiGroup": "rbac.authorization.k8s.io", "name": "shop-developers"}]},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "RoleBinding", "metadata": {"name": "catalog-config", "namespace": "shop"},
+   "roleRef": {"apiGroup": "rbac.authorization.k8s.io", "kind": "Role", "name": "catalog-config"},
+   "subjects": [{"kind": "ServiceAccount", "name": "catalog", "namespace": "shop"}]}
+]}

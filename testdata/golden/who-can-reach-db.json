@@ -1,0 +1,216 @@
+{
+  "tool": "rbac-paths",
+  "version": "0.1.0",
+  "schemaVersion": 1,
+  "query": "secret/payments/db-credentials",
+  "summary": {
+    "objects": 10,
+    "subjects": 4,
+    "findings": 4,
+    "truncated": false
+  },
+  "findings": [
+    {
+      "subject": {
+        "id": "sa/ops/backup-agent",
+        "kind": "ServiceAccount",
+        "namespace": "ops",
+        "name": "backup-agent"
+      },
+      "target": {
+        "kind": "secrets",
+        "resource": "secrets"
+      },
+      "text": "read Secrets in every namespace",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "secrets",
+            "text": "read Secrets in every namespace",
+            "rule": {
+              "binding": {
+                "kind": "ClusterRoleBinding",
+                "name": "backup-agent"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "secret-backup"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "secret-backup"
+              },
+              "verbs": [
+                "list"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "secrets"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "sa/payments/ledger-api",
+        "kind": "ServiceAccount",
+        "namespace": "payments",
+        "name": "ledger-api"
+      },
+      "target": {
+        "kind": "secrets",
+        "namespace": "payments",
+        "resource": "secrets",
+        "names": [
+          "db-credentials"
+        ]
+      },
+      "text": "read Secrets named db-credentials in namespace payments",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "secrets",
+            "text": "read Secrets named db-credentials in namespace payments",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "payments",
+                "name": "ledger-api-db"
+              },
+              "role": {
+                "kind": "Role",
+                "namespace": "payments",
+                "name": "read-db-credentials"
+              },
+              "index": 1,
+              "from": {
+                "kind": "Role",
+                "namespace": "payments",
+                "name": "read-db-credentials"
+              },
+              "verbs": [
+                "get"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "secrets"
+              ],
+              "resourceNames": [
+                "db-credentials"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "sa/payments/report-job",
+        "kind": "ServiceAccount",
+        "namespace": "payments",
+        "name": "report-job"
+      },
+      "target": {
+        "kind": "secrets",
+        "namespace": "payments",
+        "resource": "secrets"
+      },
+      "text": "read Secrets in namespace payments",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "secrets",
+            "text": "read Secrets in namespace payments",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "payments",
+                "name": "report-job-config"
+              },
+              "role": {
+                "kind": "Role",
+                "namespace": "payments",
+                "name": "read-config"
+              },
+              "index": 2,
+              "from": {
+                "kind": "Role",
+                "namespace": "payments",
+                "name": "read-config"
+              },
+              "verbs": [
+                "watch"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "secrets"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "user/maria@example.com",
+        "kind": "User",
+        "name": "maria@example.com"
+      },
+      "target": {
+        "kind": "secrets",
+        "resource": "secrets"
+      },
+      "text": "read Secrets in every namespace",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "secrets",
+            "text": "read Secrets in every namespace",
+            "rule": {
+              "binding": {
+                "kind": "ClusterRoleBinding",
+                "name": "backup-agent"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "secret-backup"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "secret-backup"
+              },
+              "verbs": [
+                "list"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "secrets"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    }
+  ],
+  "warnings": []
+}

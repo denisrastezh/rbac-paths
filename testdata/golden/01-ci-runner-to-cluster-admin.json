@@ -1,0 +1,203 @@
+{
+  "tool": "rbac-paths",
+  "version": "0.1.0",
+  "schemaVersion": 1,
+  "summary": {
+    "objects": 6,
+    "subjects": 2,
+    "findings": 3,
+    "truncated": false
+  },
+  "findings": [
+    {
+      "subject": {
+        "id": "sa/build/ci-runner",
+        "kind": "ServiceAccount",
+        "namespace": "build",
+        "name": "ci-runner"
+      },
+      "target": {
+        "kind": "cluster-admin"
+      },
+      "text": "cluster-admin",
+      "length": 3,
+      "paths": [
+        [
+          {
+            "technique": "workload-create",
+            "text": "create pods in namespace prod",
+            "to": "pods-in/prod",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "prod",
+                "name": "deployer"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "edit"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "edit"
+              },
+              "verbs": [
+                "get",
+                "list",
+                "create",
+                "delete"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "pods",
+                "services"
+              ]
+            }
+          },
+          {
+            "technique": "mount-token",
+            "text": "mount the token of sa/prod/prod-admin",
+            "to": "sa/prod/prod-admin"
+          },
+          {
+            "technique": "cluster-admin",
+            "text": "cluster-admin",
+            "rule": {
+              "binding": {
+                "kind": "ClusterRoleBinding",
+                "name": "prod-admin"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "cluster-admin"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "cluster-admin"
+              },
+              "verbs": [
+                "*"
+              ],
+              "apiGroups": [
+                "*"
+              ],
+              "resources": [
+                "*"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "sa/build/ci-runner",
+        "kind": "ServiceAccount",
+        "namespace": "build",
+        "name": "ci-runner"
+      },
+      "target": {
+        "kind": "secrets",
+        "namespace": "prod",
+        "resource": "secrets"
+      },
+      "text": "read Secrets in namespace prod",
+      "length": 2,
+      "paths": [
+        [
+          {
+            "technique": "workload-create",
+            "text": "create pods in namespace prod",
+            "to": "pods-in/prod",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "prod",
+                "name": "deployer"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "edit"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "edit"
+              },
+              "verbs": [
+                "get",
+                "list",
+                "create",
+                "delete"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "pods",
+                "services"
+              ]
+            }
+          },
+          {
+            "technique": "mount-secrets",
+            "text": "mount any Secret of namespace prod"
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "sa/prod/prod-admin",
+        "kind": "ServiceAccount",
+        "namespace": "prod",
+        "name": "prod-admin"
+      },
+      "target": {
+        "kind": "cluster-admin"
+      },
+      "text": "cluster-admin",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "cluster-admin",
+            "text": "cluster-admin",
+            "rule": {
+              "binding": {
+                "kind": "ClusterRoleBinding",
+                "name": "prod-admin"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "cluster-admin"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "cluster-admin"
+              },
+              "verbs": [
+                "*"
+              ],
+              "apiGroups": [
+                "*"
+              ],
+              "resources": [
+                "*"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    }
+  ],
+  "warnings": []
+}

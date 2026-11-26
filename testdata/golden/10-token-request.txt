@@ -1,0 +1,11 @@
+rbac-paths 0.1.0
+2 findings for 2 subjects. Read 9 objects.
+
+sa/auth/token-broker reaches cluster-admin in 2 steps [cluster-admin]
+  sa/auth/token-broker → RoleBinding kube-system/token-broker → Role kube-system/mint-deploy-token → request a token for sa/kube-system/deploy-controller → ClusterRoleBinding deploy-controller → ClusterRole cluster-admin → cluster-admin
+    1. [token-request] request a token for sa/kube-system/deploy-controller: RoleBinding kube-system/token-broker → Role kube-system/mint-deploy-token, rule 1 (verbs: create; apiGroups: ""; resources: serviceaccounts/token; resourceNames: deploy-controller)
+    2. [cluster-admin] cluster-admin: ClusterRoleBinding deploy-controller → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)
+
+sa/kube-system/deploy-controller reaches cluster-admin in 1 step [cluster-admin]
+  sa/kube-system/deploy-controller → ClusterRoleBinding deploy-controller → ClusterRole cluster-admin → cluster-admin
+    1. [cluster-admin] cluster-admin: ClusterRoleBinding deploy-controller → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)

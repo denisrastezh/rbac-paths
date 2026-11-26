@@ -1,0 +1,15 @@
+{"apiVersion": "v1", "kind": "List", "items": [
+  {"apiVersion": "v1", "kind": "ServiceAccount", "metadata": {"name": "gitops", "namespace": "argo"}},
+  {"apiVersion": "v1", "kind": "ServiceAccount", "metadata": {"name": "storage-provisioner", "namespace": "kube-system"}},
+  {"apiVersion": "v1", "kind": "ServiceAccount", "metadata": {"name": "web", "namespace": "shop"}},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRole", "metadata": {"name": "deployer"},
+   "rules": [{"apiGroups": ["apps"], "resources": ["deployments", "statefulsets"], "verbs": ["get", "list", "create", "update", "patch"]}]},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRole", "metadata": {"name": "storage-admin"},
+   "rules": [{"apiGroups": ["*"], "resources": ["*"], "verbs": ["*"]}]},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRoleBinding", "metadata": {"name": "gitops-deployer"},
+   "roleRef": {"apiGroup": "rbac.authorization.k8s.io", "kind": "ClusterRole", "name": "deployer"},
+   "subjects": [{"kind": "ServiceAccount", "name": "gitops", "namespace": "argo"}]},
+  {"apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRoleBinding", "metadata": {"name": "storage-provisioner"},
+   "roleRef": {"apiGroup": "rbac.authorization.k8s.io", "kind": "ClusterRole", "name": "storage-admin"},
+   "subjects": [{"kind": "ServiceAccount", "name": "storage-provisioner", "namespace": "kube-system"}]}
+]}

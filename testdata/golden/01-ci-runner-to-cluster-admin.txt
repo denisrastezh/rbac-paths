@@ -1,0 +1,17 @@
+rbac-paths 0.1.0
+3 findings for 2 subjects. Read 6 objects.
+
+sa/build/ci-runner reaches cluster-admin in 3 steps [cluster-admin]
+  sa/build/ci-runner → RoleBinding prod/deployer → ClusterRole edit → create pods in namespace prod → mount the token of sa/prod/prod-admin → ClusterRoleBinding prod-admin → ClusterRole cluster-admin → cluster-admin
+    1. [workload-create] create pods in namespace prod: RoleBinding prod/deployer → ClusterRole edit, rule 1 (verbs: get, list, create, delete; apiGroups: ""; resources: pods, services)
+    2. [mount-token] mount the token of sa/prod/prod-admin
+    3. [cluster-admin] cluster-admin: ClusterRoleBinding prod-admin → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)
+
+sa/build/ci-runner reaches read Secrets in namespace prod in 2 steps [secrets]
+  sa/build/ci-runner → RoleBinding prod/deployer → ClusterRole edit → create pods in namespace prod → mount any Secret of namespace prod
+    1. [workload-create] create pods in namespace prod: RoleBinding prod/deployer → ClusterRole edit, rule 1 (verbs: get, list, create, delete; apiGroups: ""; resources: pods, services)
+    2. [mount-secrets] mount any Secret of namespace prod
+
+sa/prod/prod-admin reaches cluster-admin in 1 step [cluster-admin]
+  sa/prod/prod-admin → ClusterRoleBinding prod-admin → ClusterRole cluster-admin → cluster-admin
+    1. [cluster-admin] cluster-admin: ClusterRoleBinding prod-admin → ClusterRole cluster-admin, rule 1 (verbs: *; apiGroups: *; resources: *)

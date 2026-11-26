@@ -1,0 +1,22 @@
+rbac-paths 0.1.0
+5 findings for 3 subjects. Read 9 objects.
+
+sa/kube-system/cert-injector reaches write mutatingwebhookconfigurations named cert-injector in 1 step [webhook-write]
+  sa/kube-system/cert-injector → ClusterRoleBinding cert-injector → ClusterRole webhook-patcher → write mutatingwebhookconfigurations named cert-injector
+    1. [webhook-write] write mutatingwebhookconfigurations named cert-injector: ClusterRoleBinding cert-injector → ClusterRole webhook-patcher, rule 1 (verbs: get, patch; apiGroups: admissionregistration.k8s.io; resources: mutatingwebhookconfigurations; resourceNames: cert-injector)
+
+sa/kube-system/cert-injector reaches write validatingwebhookconfigurations in 1 step [webhook-write]
+  sa/kube-system/cert-injector → ClusterRoleBinding cert-injector → ClusterRole webhook-patcher → write validatingwebhookconfigurations
+    1. [webhook-write] write validatingwebhookconfigurations: ClusterRoleBinding cert-injector → ClusterRole webhook-patcher, rule 2 (verbs: update; apiGroups: admissionregistration.k8s.io; resources: validatingwebhookconfigurations)
+
+sa/policy/policy-sync reaches write clusterrolebindings in 1 step [rbac-write]
+  sa/policy/policy-sync → ClusterRoleBinding policy-sync → ClusterRole policy-writer → write clusterrolebindings
+    1. [rbac-write] write clusterrolebindings: ClusterRoleBinding policy-sync → ClusterRole policy-writer, rule 1 (verbs: create, update; apiGroups: rbac.authorization.k8s.io; resources: clusterroles, clusterrolebindings)
+
+sa/policy/policy-sync reaches write clusterroles in 1 step [rbac-write]
+  sa/policy/policy-sync → ClusterRoleBinding policy-sync → ClusterRole policy-writer → write clusterroles
+    1. [rbac-write] write clusterroles: ClusterRoleBinding policy-sync → ClusterRole policy-writer, rule 1 (verbs: create, update; apiGroups: rbac.authorization.k8s.io; resources: clusterroles, clusterrolebindings)
+
+sa/tenants/onboarder reaches write rolebindings in namespace tenants in 1 step [rbac-write]
+  sa/tenants/onboarder → RoleBinding tenants/onboarder → Role tenants/binding-writer → write rolebindings in namespace tenants
+    1. [rbac-write] write rolebindings in namespace tenants: RoleBinding tenants/onboarder → Role tenants/binding-writer, rule 1 (verbs: create, delete; apiGroups: rbac.authorization.k8s.io; resources: rolebindings)

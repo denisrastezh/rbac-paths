@@ -1,0 +1,565 @@
+{
+  "tool": "rbac-paths",
+  "version": "0.1.0",
+  "schemaVersion": 1,
+  "summary": {
+    "objects": 12,
+    "subjects": 4,
+    "findings": 6,
+    "truncated": false
+  },
+  "findings": [
+    {
+      "subject": {
+        "id": "group/system:authenticated",
+        "kind": "Group",
+        "name": "system:authenticated",
+        "members": {
+          "note": "every authenticated user and service account"
+        }
+      },
+      "target": {
+        "kind": "secrets",
+        "namespace": "public-config",
+        "resource": "secrets"
+      },
+      "text": "read Secrets in namespace public-config",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "secrets",
+            "text": "read Secrets in namespace public-config",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "public-config",
+                "name": "everyone-reads-public-config"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "config-reader"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "config-reader"
+              },
+              "verbs": [
+                "get"
+              ],
+              "apiGroups": [
+                ""
+              ],
+              "resources": [
+                "secrets",
+                "configmaps"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "group/system:serviceaccounts:ci",
+        "kind": "Group",
+        "name": "system:serviceaccounts:ci",
+        "members": {
+          "note": "every service account in namespace ci",
+          "ids": [
+            "sa/ci/builder",
+            "sa/ci/default",
+            "sa/ci/tester"
+          ]
+        }
+      },
+      "target": {
+        "kind": "secrets",
+        "namespace": "deploy",
+        "resource": "secrets"
+      },
+      "text": "read Secrets in namespace deploy",
+      "length": 2,
+      "paths": [
+        [
+          {
+            "technique": "workload-create",
+            "text": "create jobs in namespace deploy",
+            "to": "pods-in/deploy",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "deploy",
+                "name": "ci-can-run-jobs"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "workload-creator"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "workload-creator"
+              },
+              "verbs": [
+                "create"
+              ],
+              "apiGroups": [
+                "batch"
+              ],
+              "resources": [
+                "jobs"
+              ]
+            }
+          },
+          {
+            "technique": "mount-secrets",
+            "text": "mount any Secret of namespace deploy"
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "group/system:serviceaccounts:ci",
+        "kind": "Group",
+        "name": "system:serviceaccounts:ci",
+        "members": {
+          "note": "every service account in namespace ci",
+          "ids": [
+            "sa/ci/builder",
+            "sa/ci/default",
+            "sa/ci/tester"
+          ]
+        }
+      },
+      "target": {
+        "kind": "bind",
+        "resource": "clusterroles"
+      },
+      "text": "bind clusterroles in every namespace",
+      "length": 3,
+      "paths": [
+        [
+          {
+            "technique": "workload-create",
+            "text": "create jobs in namespace deploy",
+            "to": "pods-in/deploy",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "deploy",
+                "name": "ci-can-run-jobs"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "workload-creator"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "workload-creator"
+              },
+              "verbs": [
+                "create"
+              ],
+              "apiGroups": [
+                "batch"
+              ],
+              "resources": [
+                "jobs"
+              ]
+            }
+          },
+          {
+            "technique": "mount-token",
+            "text": "mount the token of sa/deploy/release-manager",
+            "to": "sa/deploy/release-manager"
+          },
+          {
+            "technique": "bind",
+            "text": "bind clusterroles in every namespace",
+            "rule": {
+              "binding": {
+                "kind": "ClusterRoleBinding",
+                "name": "release-manager"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "release-binder"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "release-binder"
+              },
+              "verbs": [
+                "bind"
+              ],
+              "apiGroups": [
+                "rbac.authorization.k8s.io"
+              ],
+              "resources": [
+                "clusterroles"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "group/system:serviceaccounts:ci",
+        "kind": "Group",
+        "name": "system:serviceaccounts:ci",
+        "members": {
+          "note": "every service account in namespace ci",
+          "ids": [
+            "sa/ci/builder",
+            "sa/ci/default",
+            "sa/ci/tester"
+          ]
+        }
+      },
+      "target": {
+        "kind": "escalate",
+        "namespace": "deploy",
+        "resource": "roles"
+      },
+      "text": "escalate roles in namespace deploy",
+      "length": 4,
+      "paths": [
+        [
+          {
+            "technique": "workload-create",
+            "text": "create jobs in namespace deploy",
+            "to": "pods-in/deploy",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "deploy",
+                "name": "ci-can-run-jobs"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "workload-creator"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "workload-creator"
+              },
+              "verbs": [
+                "create"
+              ],
+              "apiGroups": [
+                "batch"
+              ],
+              "resources": [
+                "jobs"
+              ]
+            }
+          },
+          {
+            "technique": "mount-token",
+            "text": "mount the token of sa/deploy/default",
+            "to": "sa/deploy/default"
+          },
+          {
+            "technique": "group-member",
+            "text": "member of group system:serviceaccounts:deploy",
+            "to": "group/system:serviceaccounts:deploy"
+          },
+          {
+            "technique": "escalate",
+            "text": "escalate roles in namespace deploy",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "deploy",
+                "name": "deploy-accounts-tune-roles"
+              },
+              "role": {
+                "kind": "Role",
+                "namespace": "deploy",
+                "name": "role-tuner"
+              },
+              "index": 1,
+              "from": {
+                "kind": "Role",
+                "namespace": "deploy",
+                "name": "role-tuner"
+              },
+              "verbs": [
+                "escalate"
+              ],
+              "apiGroups": [
+                "rbac.authorization.k8s.io"
+              ],
+              "resources": [
+                "roles"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "technique": "workload-create",
+            "text": "create jobs in namespace deploy",
+            "to": "pods-in/deploy",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "deploy",
+                "name": "ci-can-run-jobs"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "workload-creator"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "workload-creator"
+              },
+              "verbs": [
+                "create"
+              ],
+              "apiGroups": [
+                "batch"
+              ],
+              "resources": [
+                "jobs"
+              ]
+            }
+          },
+          {
+            "technique": "mount-token",
+            "text": "mount the token of sa/deploy/deploy-bot",
+            "to": "sa/deploy/deploy-bot"
+          },
+          {
+            "technique": "group-member",
+            "text": "member of group system:serviceaccounts:deploy",
+            "to": "group/system:serviceaccounts:deploy"
+          },
+          {
+            "technique": "escalate",
+            "text": "escalate roles in namespace deploy",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "deploy",
+                "name": "deploy-accounts-tune-roles"
+              },
+              "role": {
+                "kind": "Role",
+                "namespace": "deploy",
+                "name": "role-tuner"
+              },
+              "index": 1,
+              "from": {
+                "kind": "Role",
+                "namespace": "deploy",
+                "name": "role-tuner"
+              },
+              "verbs": [
+                "escalate"
+              ],
+              "apiGroups": [
+                "rbac.authorization.k8s.io"
+              ],
+              "resources": [
+                "roles"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "technique": "workload-create",
+            "text": "create jobs in namespace deploy",
+            "to": "pods-in/deploy",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "deploy",
+                "name": "ci-can-run-jobs"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "workload-creator"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "workload-creator"
+              },
+              "verbs": [
+                "create"
+              ],
+              "apiGroups": [
+                "batch"
+              ],
+              "resources": [
+                "jobs"
+              ]
+            }
+          },
+          {
+            "technique": "mount-token",
+            "text": "mount the token of sa/deploy/release-manager",
+            "to": "sa/deploy/release-manager"
+          },
+          {
+            "technique": "group-member",
+            "text": "member of group system:serviceaccounts:deploy",
+            "to": "group/system:serviceaccounts:deploy"
+          },
+          {
+            "technique": "escalate",
+            "text": "escalate roles in namespace deploy",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "deploy",
+                "name": "deploy-accounts-tune-roles"
+              },
+              "role": {
+                "kind": "Role",
+                "namespace": "deploy",
+                "name": "role-tuner"
+              },
+              "index": 1,
+              "from": {
+                "kind": "Role",
+                "namespace": "deploy",
+                "name": "role-tuner"
+              },
+              "verbs": [
+                "escalate"
+              ],
+              "apiGroups": [
+                "rbac.authorization.k8s.io"
+              ],
+              "resources": [
+                "roles"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "group/system:serviceaccounts:deploy",
+        "kind": "Group",
+        "name": "system:serviceaccounts:deploy",
+        "members": {
+          "note": "every service account in namespace deploy",
+          "ids": [
+            "sa/deploy/default",
+            "sa/deploy/deploy-bot",
+            "sa/deploy/release-manager"
+          ]
+        }
+      },
+      "target": {
+        "kind": "escalate",
+        "namespace": "deploy",
+        "resource": "roles"
+      },
+      "text": "escalate roles in namespace deploy",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "escalate",
+            "text": "escalate roles in namespace deploy",
+            "rule": {
+              "binding": {
+                "kind": "RoleBinding",
+                "namespace": "deploy",
+                "name": "deploy-accounts-tune-roles"
+              },
+              "role": {
+                "kind": "Role",
+                "namespace": "deploy",
+                "name": "role-tuner"
+              },
+              "index": 1,
+              "from": {
+                "kind": "Role",
+                "namespace": "deploy",
+                "name": "role-tuner"
+              },
+              "verbs": [
+                "escalate"
+              ],
+              "apiGroups": [
+                "rbac.authorization.k8s.io"
+              ],
+              "resources": [
+                "roles"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    },
+    {
+      "subject": {
+        "id": "sa/deploy/release-manager",
+        "kind": "ServiceAccount",
+        "namespace": "deploy",
+        "name": "release-manager"
+      },
+      "target": {
+        "kind": "bind",
+        "resource": "clusterroles"
+      },
+      "text": "bind clusterroles in every namespace",
+      "length": 1,
+      "paths": [
+        [
+          {
+            "technique": "bind",
+            "text": "bind clusterroles in every namespace",
+            "rule": {
+              "binding": {
+                "kind": "ClusterRoleBinding",
+                "name": "release-manager"
+              },
+              "role": {
+                "kind": "ClusterRole",
+                "name": "release-binder"
+              },
+              "index": 1,
+              "from": {
+                "kind": "ClusterRole",
+                "name": "release-binder"
+              },
+              "verbs": [
+                "bind"
+              ],
+              "apiGroups": [
+                "rbac.authorization.k8s.io"
+              ],
+              "resources": [
+                "clusterroles"
+              ]
+            }
+          }
+        ]
+      ],
+      "morePaths": false
+    }
+  ],
+  "warnings": []
+}

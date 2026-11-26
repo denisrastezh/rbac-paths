@@ -1,0 +1,6 @@
+rbac-paths 0.1.0
+1 finding for 1 subject. Read 8 objects.
+
+sa/observability/metrics-agent reaches kubelet API of every node in 1 step [nodes-proxy]
+  sa/observability/metrics-agent → ClusterRoleBinding metrics-agent → ClusterRole kubelet-stats → kubelet API of every node
+    1. [nodes-proxy] kubelet API of every node: ClusterRoleBinding metrics-agent → ClusterRole kubelet-stats, rule 1 (verbs: get; apiGroups: ""; resources: nodes/proxy, nodes/stats)

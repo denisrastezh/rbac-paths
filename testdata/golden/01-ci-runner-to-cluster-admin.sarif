@@ -1,0 +1,355 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "rbac-paths",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "cluster-admin",
+              "name": "ClusterAdmin",
+              "shortDescription": {
+                "text": "Cluster admin"
+              },
+              "fullDescription": {
+                "text": "Every verb on every resource in every namespace, including resource types added later. This is the rule of the built-in cluster-admin ClusterRole."
+              },
+              "helpUri": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles",
+              "help": {
+                "text": "Needs a ClusterRoleBinding to a role with a rule of verbs *, apiGroups * and resources *, with no resourceNames. Source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "secrets",
+              "name": "Secrets",
+              "shortDescription": {
+                "text": "Read Secrets"
+              },
+              "fullDescription": {
+                "text": "get reads a Secret. list and watch return the contents of every Secret they cover."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#listing-secrets",
+              "help": {
+                "text": "Needs get, list or watch on secrets. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#listing-secrets"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "pods-exec",
+              "name": "PodsExec",
+              "shortDescription": {
+                "text": "Exec or attach into pods"
+              },
+              "fullDescription": {
+                "text": "Runs commands in, or attaches to, a running container, with access to everything the container can reach."
+              },
+              "helpUri": "https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Exec%20into%20container/",
+              "help": {
+                "text": "Needs create on pods/exec or pods/attach. Source: https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Exec%20into%20container/"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "bind",
+              "name": "Bind",
+              "shortDescription": {
+                "text": "Bind any role"
+              },
+              "fullDescription": {
+                "text": "Creates bindings to roles with permissions the subject does not hold, which bypasses the API server's escalation check."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#bind-verb",
+              "help": {
+                "text": "Needs bind on roles or clusterroles. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#bind-verb"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "escalate",
+              "name": "Escalate",
+              "shortDescription": {
+                "text": "Escalate roles"
+              },
+              "fullDescription": {
+                "text": "Creates or updates roles with permissions the subject does not hold."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#escalate-verb",
+              "help": {
+                "text": "Needs escalate on roles or clusterroles. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#escalate-verb"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "impersonate",
+              "name": "Impersonate",
+              "shortDescription": {
+                "text": "Impersonate"
+              },
+              "fullDescription": {
+                "text": "Acts as another user, group or service account and gains its rights."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#impersonate-verb",
+              "help": {
+                "text": "Needs impersonate on users, groups or serviceaccounts. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#impersonate-verb"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "nodes-proxy",
+              "name": "NodesProxy",
+              "shortDescription": {
+                "text": "Kubelet API through nodes/proxy"
+              },
+              "fullDescription": {
+                "text": "Reaches the kubelet API, which runs commands in every pod on the node and bypasses audit logging and admission control. get alone is enough."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#access-to-proxy-subresource-of-nodes",
+              "help": {
+                "text": "Needs get or create on nodes/proxy. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#access-to-proxy-subresource-of-nodes"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "rbac-write",
+              "name": "RbacWrite",
+              "shortDescription": {
+                "text": "Write RBAC objects"
+              },
+              "fullDescription": {
+                "text": "Changes who holds which permissions. The API server only lets the subject grant permissions it already holds, unless it also has bind or escalate."
+              },
+              "helpUri": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/#privilege-escalation-prevention-and-bootstrapping",
+              "help": {
+                "text": "Needs create, update or patch on roles, clusterroles, rolebindings or clusterrolebindings. Source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#privilege-escalation-prevention-and-bootstrapping"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "webhook-write",
+              "name": "WebhookWrite",
+              "shortDescription": {
+                "text": "Write admission webhooks"
+              },
+              "fullDescription": {
+                "text": "A webhook reads every object admitted to the cluster, and a mutating webhook can change it."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#control-admission-webhooks",
+              "help": {
+                "text": "Needs create, update or patch on mutatingwebhookconfigurations or validatingwebhookconfigurations. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#control-admission-webhooks"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "cluster-admin",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "sa/build/ci-runner can reach cluster-admin in 3 steps: sa/build/ci-runner → RoleBinding prod/deployer → ClusterRole edit → create pods in namespace prod → mount the token of sa/prod/prod-admin → ClusterRoleBinding prod-admin → ClusterRole cluster-admin → cluster-admin"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/01-ci-runner-to-cluster-admin.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ci-runner",
+                  "fullyQualifiedName": "sa/build/ci-runner",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "83d58ce2bc269dd9e388e4136be8fac5ec438923f4588c3ee88ef90e461d99cb"
+          },
+          "properties": {
+            "length": 3,
+            "morePaths": false,
+            "paths": [
+              "sa/build/ci-runner → RoleBinding prod/deployer → ClusterRole edit → create pods in namespace prod → mount the token of sa/prod/prod-admin → ClusterRoleBinding prod-admin → ClusterRole cluster-admin → cluster-admin"
+            ],
+            "subject": "sa/build/ci-runner",
+            "target": {
+              "kind": "cluster-admin"
+            }
+          }
+        },
+        {
+          "ruleId": "secrets",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "sa/build/ci-runner can reach read Secrets in namespace prod in 2 steps: sa/build/ci-runner → RoleBinding prod/deployer → ClusterRole edit → create pods in namespace prod → mount any Secret of namespace prod"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/01-ci-runner-to-cluster-admin.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ci-runner",
+                  "fullyQualifiedName": "sa/build/ci-runner",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "54469aff25d59a1f56a5ad3ae16497aa3f8abdafa9b56f99e5bdaaab06f1da37"
+          },
+          "properties": {
+            "length": 2,
+            "morePaths": false,
+            "paths": [
+              "sa/build/ci-runner → RoleBinding prod/deployer → ClusterRole edit → create pods in namespace prod → mount any Secret of namespace prod"
+            ],
+            "subject": "sa/build/ci-runner",
+            "target": {
+              "kind": "secrets",
+              "namespace": "prod",
+              "resource": "secrets"
+            }
+          }
+        },
+        {
+          "ruleId": "cluster-admin",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "sa/prod/prod-admin can reach cluster-admin in 1 step: sa/prod/prod-admin → ClusterRoleBinding prod-admin → ClusterRole cluster-admin → cluster-admin"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/01-ci-runner-to-cluster-admin.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "prod-admin",
+                  "fullyQualifiedName": "sa/prod/prod-admin",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "a9ce073bf1f784083048a25f178e13c987fbd6623506ed5f2860b9ba453a8c94"
+          },
+          "properties": {
+            "length": 1,
+            "morePaths": false,
+            "paths": [
+              "sa/prod/prod-admin → ClusterRoleBinding prod-admin → ClusterRole cluster-admin → cluster-admin"
+            ],
+            "subject": "sa/prod/prod-admin",
+            "target": {
+              "kind": "cluster-admin"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+rbac-paths 0.1.0
+No escalation paths found. Read 8 objects.

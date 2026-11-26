@@ -1,0 +1,14 @@
+rbac-paths 0.1.0
+3 findings for 2 subjects. Read 6 objects.
+
+sa/batch/job-runner reaches impersonate service accounts named batch-admin in namespace batch in 1 step [impersonate]
+  sa/batch/job-runner → RoleBinding batch/job-runner → ClusterRole sa-impersonator → impersonate service accounts named batch-admin in namespace batch
+    1. [impersonate] impersonate service accounts named batch-admin in namespace batch: RoleBinding batch/job-runner → ClusterRole sa-impersonator, rule 1 (verbs: impersonate; apiGroups: ""; resources: serviceaccounts; resourceNames: batch-admin)
+
+sa/support/support-bot reaches impersonate groups in 1 step [impersonate]
+  sa/support/support-bot → ClusterRoleBinding support-bot → ClusterRole impersonator → impersonate groups
+    1. [impersonate] impersonate groups: ClusterRoleBinding support-bot → ClusterRole impersonator, rule 1 (verbs: impersonate; apiGroups: ""; resources: users, groups)
+
+sa/support/support-bot reaches impersonate users in 1 step [impersonate]
+  sa/support/support-bot → ClusterRoleBinding support-bot → ClusterRole impersonator → impersonate users
+    1. [impersonate] impersonate users: ClusterRoleBinding support-bot → ClusterRole impersonator, rule 1 (verbs: impersonate; apiGroups: ""; resources: users, groups)

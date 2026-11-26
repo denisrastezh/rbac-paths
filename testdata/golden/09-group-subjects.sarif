@@ -1,0 +1,479 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "rbac-paths",
+          "version": "0.1.0",
+          "rules": [
+            {
+              "id": "cluster-admin",
+              "name": "ClusterAdmin",
+              "shortDescription": {
+                "text": "Cluster admin"
+              },
+              "fullDescription": {
+                "text": "Every verb on every resource in every namespace, including resource types added later. This is the rule of the built-in cluster-admin ClusterRole."
+              },
+              "helpUri": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles",
+              "help": {
+                "text": "Needs a ClusterRoleBinding to a role with a rule of verbs *, apiGroups * and resources *, with no resourceNames. Source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "secrets",
+              "name": "Secrets",
+              "shortDescription": {
+                "text": "Read Secrets"
+              },
+              "fullDescription": {
+                "text": "get reads a Secret. list and watch return the contents of every Secret they cover."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#listing-secrets",
+              "help": {
+                "text": "Needs get, list or watch on secrets. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#listing-secrets"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "pods-exec",
+              "name": "PodsExec",
+              "shortDescription": {
+                "text": "Exec or attach into pods"
+              },
+              "fullDescription": {
+                "text": "Runs commands in, or attaches to, a running container, with access to everything the container can reach."
+              },
+              "helpUri": "https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Exec%20into%20container/",
+              "help": {
+                "text": "Needs create on pods/exec or pods/attach. Source: https://microsoft.github.io/Threat-Matrix-for-Kubernetes/techniques/Exec%20into%20container/"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "bind",
+              "name": "Bind",
+              "shortDescription": {
+                "text": "Bind any role"
+              },
+              "fullDescription": {
+                "text": "Creates bindings to roles with permissions the subject does not hold, which bypasses the API server's escalation check."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#bind-verb",
+              "help": {
+                "text": "Needs bind on roles or clusterroles. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#bind-verb"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "escalate",
+              "name": "Escalate",
+              "shortDescription": {
+                "text": "Escalate roles"
+              },
+              "fullDescription": {
+                "text": "Creates or updates roles with permissions the subject does not hold."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#escalate-verb",
+              "help": {
+                "text": "Needs escalate on roles or clusterroles. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#escalate-verb"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "impersonate",
+              "name": "Impersonate",
+              "shortDescription": {
+                "text": "Impersonate"
+              },
+              "fullDescription": {
+                "text": "Acts as another user, group or service account and gains its rights."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#impersonate-verb",
+              "help": {
+                "text": "Needs impersonate on users, groups or serviceaccounts. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#impersonate-verb"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "nodes-proxy",
+              "name": "NodesProxy",
+              "shortDescription": {
+                "text": "Kubelet API through nodes/proxy"
+              },
+              "fullDescription": {
+                "text": "Reaches the kubelet API, which runs commands in every pod on the node and bypasses audit logging and admission control. get alone is enough."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#access-to-proxy-subresource-of-nodes",
+              "help": {
+                "text": "Needs get or create on nodes/proxy. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#access-to-proxy-subresource-of-nodes"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "rbac-write",
+              "name": "RbacWrite",
+              "shortDescription": {
+                "text": "Write RBAC objects"
+              },
+              "fullDescription": {
+                "text": "Changes who holds which permissions. The API server only lets the subject grant permissions it already holds, unless it also has bind or escalate."
+              },
+              "helpUri": "https://kubernetes.io/docs/reference/access-authn-authz/rbac/#privilege-escalation-prevention-and-bootstrapping",
+              "help": {
+                "text": "Needs create, update or patch on roles, clusterroles, rolebindings or clusterrolebindings. Source: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#privilege-escalation-prevention-and-bootstrapping"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            },
+            {
+              "id": "webhook-write",
+              "name": "WebhookWrite",
+              "shortDescription": {
+                "text": "Write admission webhooks"
+              },
+              "fullDescription": {
+                "text": "A webhook reads every object admitted to the cluster, and a mutating webhook can change it."
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/#control-admission-webhooks",
+              "help": {
+                "text": "Needs create, update or patch on mutatingwebhookconfigurations or validatingwebhookconfigurations. Source: https://kubernetes.io/docs/concepts/security/rbac-good-practices/#control-admission-webhooks"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "kubernetes",
+                  "rbac"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "secrets",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "group/system:authenticated can reach read Secrets in namespace public-config in 1 step: group/system:authenticated → RoleBinding public-config/everyone-reads-public-config → ClusterRole config-reader → read Secrets in namespace public-config"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/09-group-subjects.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "system:authenticated",
+                  "fullyQualifiedName": "group/system:authenticated",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "8099494312a4f1ee72317af3ae1f770137091e88f43ed0b7eda130b71f65b336"
+          },
+          "properties": {
+            "length": 1,
+            "morePaths": false,
+            "paths": [
+              "group/system:authenticated → RoleBinding public-config/everyone-reads-public-config → ClusterRole config-reader → read Secrets in namespace public-config"
+            ],
+            "subject": "group/system:authenticated",
+            "target": {
+              "kind": "secrets",
+              "namespace": "public-config",
+              "resource": "secrets"
+            }
+          }
+        },
+        {
+          "ruleId": "secrets",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "group/system:serviceaccounts:ci can reach read Secrets in namespace deploy in 2 steps: group/system:serviceaccounts:ci → RoleBinding deploy/ci-can-run-jobs → ClusterRole workload-creator → create jobs in namespace deploy → mount any Secret of namespace deploy"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/09-group-subjects.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "system:serviceaccounts:ci",
+                  "fullyQualifiedName": "group/system:serviceaccounts:ci",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "93ca2aa03cf0559f022fa27e609bfece29e5008eacb088465839c06fab6c291b"
+          },
+          "properties": {
+            "length": 2,
+            "morePaths": false,
+            "paths": [
+              "group/system:serviceaccounts:ci → RoleBinding deploy/ci-can-run-jobs → ClusterRole workload-creator → create jobs in namespace deploy → mount any Secret of namespace deploy"
+            ],
+            "subject": "group/system:serviceaccounts:ci",
+            "target": {
+              "kind": "secrets",
+              "namespace": "deploy",
+              "resource": "secrets"
+            }
+          }
+        },
+        {
+          "ruleId": "bind",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "group/system:serviceaccounts:ci can reach bind clusterroles in every namespace in 3 steps: group/system:serviceaccounts:ci → RoleBinding deploy/ci-can-run-jobs → ClusterRole workload-creator → create jobs in namespace deploy → mount the token of sa/deploy/release-manager → ClusterRoleBinding release-manager → ClusterRole release-binder → bind clusterroles in every namespace"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/09-group-subjects.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "system:serviceaccounts:ci",
+                  "fullyQualifiedName": "group/system:serviceaccounts:ci",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "7b0f05a9130d8712e206d970c66e93a2d244714e10c8db462f66b208d1881147"
+          },
+          "properties": {
+            "length": 3,
+            "morePaths": false,
+            "paths": [
+              "group/system:serviceaccounts:ci → RoleBinding deploy/ci-can-run-jobs → ClusterRole workload-creator → create jobs in namespace deploy → mount the token of sa/deploy/release-manager → ClusterRoleBinding release-manager → ClusterRole release-binder → bind clusterroles in every namespace"
+            ],
+            "subject": "group/system:serviceaccounts:ci",
+            "target": {
+              "kind": "bind",
+              "resource": "clusterroles"
+            }
+          }
+        },
+        {
+          "ruleId": "escalate",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "group/system:serviceaccounts:ci can reach escalate roles in namespace deploy in 4 steps: group/system:serviceaccounts:ci → RoleBinding deploy/ci-can-run-jobs → ClusterRole workload-creator → create jobs in namespace deploy → mount the token of sa/deploy/default → member of group system:serviceaccounts:deploy → RoleBinding deploy/deploy-accounts-tune-roles → Role deploy/role-tuner → escalate roles in namespace deploy"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/09-group-subjects.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "system:serviceaccounts:ci",
+                  "fullyQualifiedName": "group/system:serviceaccounts:ci",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "c2e7fceb090a5774ad51f6c4899339e8d56a8ca3e0a6fd059c4810058ae48cd8"
+          },
+          "properties": {
+            "length": 4,
+            "morePaths": false,
+            "paths": [
+              "group/system:serviceaccounts:ci → RoleBinding deploy/ci-can-run-jobs → ClusterRole workload-creator → create jobs in namespace deploy → mount the token of sa/deploy/default → member of group system:serviceaccounts:deploy → RoleBinding deploy/deploy-accounts-tune-roles → Role deploy/role-tuner → escalate roles in namespace deploy",
+              "group/system:serviceaccounts:ci → RoleBinding deploy/ci-can-run-jobs → ClusterRole workload-creator → create jobs in namespace deploy → mount the token of sa/deploy/deploy-bot → member of group system:serviceaccounts:deploy → RoleBinding deploy/deploy-accounts-tune-roles → Role deploy/role-tuner → escalate roles in namespace deploy",
+              "group/system:serviceaccounts:ci → RoleBinding deploy/ci-can-run-jobs → ClusterRole workload-creator → create jobs in namespace deploy → mount the token of sa/deploy/release-manager → member of group system:serviceaccounts:deploy → RoleBinding deploy/deploy-accounts-tune-roles → Role deploy/role-tuner → escalate roles in namespace deploy"
+            ],
+            "subject": "group/system:serviceaccounts:ci",
+            "target": {
+              "kind": "escalate",
+              "namespace": "deploy",
+              "resource": "roles"
+            }
+          }
+        },
+        {
+          "ruleId": "escalate",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "group/system:serviceaccounts:deploy can reach escalate roles in namespace deploy in 1 step: group/system:serviceaccounts:deploy → RoleBinding deploy/deploy-accounts-tune-roles → Role deploy/role-tuner → escalate roles in namespace deploy"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/09-group-subjects.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "system:serviceaccounts:deploy",
+                  "fullyQualifiedName": "group/system:serviceaccounts:deploy",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "19e45ed2591b6ecae5293a9033c9910420d8ee2d158c8cb4a750dcaf6288cf37"
+          },
+          "properties": {
+            "length": 1,
+            "morePaths": false,
+            "paths": [
+              "group/system:serviceaccounts:deploy → RoleBinding deploy/deploy-accounts-tune-roles → Role deploy/role-tuner → escalate roles in namespace deploy"
+            ],
+            "subject": "group/system:serviceaccounts:deploy",
+            "target": {
+              "kind": "escalate",
+              "namespace": "deploy",
+              "resource": "roles"
+            }
+          }
+        },
+        {
+          "ruleId": "bind",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "sa/deploy/release-manager can reach bind clusterroles in every namespace in 1 step: sa/deploy/release-manager → ClusterRoleBinding release-manager → ClusterRole release-binder → bind clusterroles in every namespace"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../../testdata/clusters/09-group-subjects.json"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "release-manager",
+                  "fullyQualifiedName": "sa/deploy/release-manager",
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "rbacPath/v1": "36ce5e1aeb6d1e81ce1b67604f313328fce06ce23f36badee069ed3b4bae6e05"
+          },
+          "properties": {
+            "length": 1,
+            "morePaths": false,
+            "paths": [
+              "sa/deploy/release-manager → ClusterRoleBinding release-manager → ClusterRole release-binder → bind clusterroles in every namespace"
+            ],
+            "subject": "sa/deploy/release-manager",
+            "target": {
+              "kind": "bind",
+              "resource": "clusterroles"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
